@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import helmet from 'helmet';
 import { APP_NAME } from '@optimizer/shared';
+import analyzeRoutes from './routes/analyzeRoutes.js';
 
 dotenv.config();
 
@@ -17,8 +18,15 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: APP_NAME, timestamp: new Date().toISOString() });
 });
 
-app.listen(port, () => {
-  console.log(`${APP_NAME} API server listening on http://localhost:${port}`);
-});
+app.use('/api', analyzeRoutes);
+
+const isDirectRun =
+  process.argv[1]?.endsWith('index.ts') || process.argv[1]?.endsWith('index.js');
+
+if (isDirectRun) {
+  app.listen(port, () => {
+    console.log(`${APP_NAME} API server listening on http://localhost:${port}`);
+  });
+}
 
 export default app;

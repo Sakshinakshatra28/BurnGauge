@@ -13,3 +13,10 @@
 **Learned:** DeepSeek uses Peak vs. Off-Peak (50% off) pricing across two active families rather than a third small model or separate Batch API, and Together AI's serverless fleet caching is best-effort without guaranteed SLA pricing—so keeping unguaranteed cache discounts out of the math avoids inventing savings.
 **Stuck on:** Waiting to confirm whether any of the 3 customer conversations can happen today or tomorrow.
 **Tomorrow:** Implement the deterministic cost calculation engine (`server/src/services/cost/`), unit tests proving zero double-counting, and `POST /api/analyze`.
+
+## Day 3 — 2026-12-17
+**Hours worked:** 2.5
+**Shipped today:** Built the deterministic TypeScript cost engine (`server/src/services/cost/costEngine.ts`), wired `GET /api/models` and `POST /api/analyze` routes + controllers, and wrote 7 passing Vitest unit tests in `tests/costEngine.test.ts` (including a sequential non-double-counting proof and >$1,000/mo vs <$50/mo tiering).
+**Learned:** Testing DeepSeek's 0% batch rule and OpenAI `gpt-5-nano` batch initially triggered unexpected downgrades (`gpt-5-nano` was out-priced by `Llama-3.2-3B-Turbo` on 500-token outputs because `$0.06` output beats `$0.40`). Writing strict unit tests caught how output-heavy token ratios shift the cheapest model across providers.
+**Stuck on:** Need to schedule the 3 real customer conversations soon so their product feedback informs our UI copy and defaults.
+**Tomorrow:** Implement Feature 2 (OpenAI Plain-English workload intake with Zod validation, inferred-field tagging, daily $5 spend cap, IP rate limiting, and manual fallback) plus `PROMPTS.md`.
