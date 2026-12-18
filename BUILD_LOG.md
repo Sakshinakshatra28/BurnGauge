@@ -20,3 +20,10 @@
 **Learned:** Testing DeepSeek's 0% batch rule and OpenAI `gpt-5-nano` batch initially triggered unexpected downgrades (`gpt-5-nano` was out-priced by `Llama-3.2-3B-Turbo` on 500-token outputs because `$0.06` output beats `$0.40`). Writing strict unit tests caught how output-heavy token ratios shift the cheapest model across providers.
 **Stuck on:** Need to schedule the 3 real customer conversations soon so their product feedback informs our UI copy and defaults.
 **Tomorrow:** Implement Feature 2 (OpenAI Plain-English workload intake with Zod validation, inferred-field tagging, daily $5 spend cap, IP rate limiting, and manual fallback) plus `PROMPTS.md`.
+
+## Day 4 — 2026-12-18
+**Hours worked:** 2.5
+**Shipped today:** Built Feature 2 Plain-English AI intake (`POST /api/intake`, `GET /api/intake/status`), `DailySpendGuard` enforcing a hard `$5/day` UTC spend cap, `express-rate-limit` per-IP protection, strict Zod output validation + alias normalization, graceful manual-form fallback, `PROMPTS.md`, and 4 new intake validation tests (11 total tests passing).
+**Learned:** Adding `.strict()` to the Zod schema for raw LLM output immediately rejects hallucinated cost fields (`estimatedMonthlyCost`), and reserving worst-case request cost *before* calling OpenAI prevents concurrent bursts from exceeding the `$5/day` budget.
+**Stuck on:** Still scheduling the 3 real developer/founder interviews for `CUSTOMER_CONVERSATIONS.md` over the weekend.
+**Tomorrow:** Implement Feature 5 & 6 backend (Supabase lead & report persistence, Resend transactional email, public `/r/:slug` meta-tag handler, dynamic `@resvg/resvg-wasm` Open Graph PNG generator) and start the frontend pages.
