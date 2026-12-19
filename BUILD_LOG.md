@@ -27,3 +27,10 @@
 **Learned:** Adding `.strict()` to the Zod schema for raw LLM output immediately rejects hallucinated cost fields (`estimatedMonthlyCost`), and reserving worst-case request cost *before* calling OpenAI prevents concurrent bursts from exceeding the `$5/day` budget.
 **Stuck on:** Still scheduling the 3 real developer/founder interviews for `CUSTOMER_CONVERSATIONS.md` over the weekend.
 **Tomorrow:** Implement Feature 5 & 6 backend (Supabase lead & report persistence, Resend transactional email, public `/r/:slug` meta-tag handler, dynamic `@resvg/resvg-wasm` Open Graph PNG generator) and start the frontend pages.
+
+## Day 5 — 2026-12-19
+**Hours worked:** 2.5
+**Shipped today:** Created `supabase/schema.sql`, `reportRepository.ts` (Supabase + local fallback with strict PII stripping on public reads), `resendService.ts` transactional email delivery, `ogImageService.ts` rendering 1200x630 PNG savings cards via `@resvg/resvg-wasm` + `dejavu-fonts-ttf`, `shareMetaRoutes.ts` for `/r/:slug` social crawlers, and 2 new tests in `tests/reportsAndOg.test.ts` (13 total tests passing).
+**Learned:** `@resvg/resvg-wasm` needs an explicit TTF font buffer (`dejavu-fonts-ttf`) so text renders identically on headless Linux/Vercel environments where system Arial/Segoe UI fonts aren't installed. Also made sure `POST /api/reports` recomputes the cost analysis server-side rather than trusting client-sent numbers.
+**Stuck on:** Need to complete the full React UI (`Landing`, `Analyze`, `Results`, `Lead Capture`, `Public Report`), CI workflow, and all remaining engineering + entrepreneurial docs tomorrow before the Dec 21 deadline.
+**Tomorrow:** Build all 5 frontend pages with Recharts visualizations, `localStorage` persistence, responsive accessibility, GitHub Actions CI, and required documentation.

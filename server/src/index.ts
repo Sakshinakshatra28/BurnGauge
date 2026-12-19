@@ -5,6 +5,8 @@ import helmet from 'helmet';
 import { APP_NAME } from '@optimizer/shared';
 import analyzeRoutes from './routes/analyzeRoutes.js';
 import intakeRoutes from './routes/intakeRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
+import shareMetaRoutes from './routes/shareMetaRoutes.js';
 
 dotenv.config();
 
@@ -21,6 +23,8 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api', analyzeRoutes);
 app.use('/api', intakeRoutes);
+app.use('/api', reportRoutes);
+app.use('/', shareMetaRoutes);
 
 const isDirectRun =
   process.argv[1]?.endsWith('index.ts') || process.argv[1]?.endsWith('index.js');

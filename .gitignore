@@ -29,3 +29,5 @@ Thumbs.db
 # Test & coverage
 coverage/
 *.tsbuildinfo
+.local-reports.json
+server/.local-reports.json
