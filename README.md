@@ -2,8 +2,8 @@
 
 BurnGauge is a free, login-free SaaS web application built for **Meterline** that analyzes a team's LLM API workloads across six major providers and computes deterministic monthly and annual savings. Engineering leads and founders can describe their stack in plain English (or edit structured workloads directly), inspect non-double-counted model downgrades, prompt caching, batch processing, and routing savings, and share a PII-stripped public report URL with dynamic Open Graph cards.
 
-**Live Deployment:** *(Deploy on Vercel using `vercel.json` and paste your production URL here before submitting)*  
-**Demo Video:** *(Add your 2-minute Loom/screen recording link here before submitting)*
+**Live Deployment:** https://burngauge-credex.vercel.app 
+**Demo Video:** https://drive.google.com/file/d/1Zn4JwUUhzY4ckN3ne3WgC0IRV-eZ_xGA/view?usp=sharing
 
 ## Screenshots
 <img width="959" height="566" alt="image" src="https://github.com/user-attachments/assets/2e58ffc9-3285-4f62-a611-fd98914d5bf6" /> 
