@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import {
@@ -19,7 +20,9 @@ interface StoredLocalRecord {
   analysis: AnalysisSummary;
 }
 
-const LOCAL_STORE_PATH = path.resolve(process.cwd(), '.local-reports.json');
+const LOCAL_STORE_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'burngauge-local-reports.json')
+  : path.resolve(process.cwd(), '.local-reports.json');
 
 let cachedSupabase: SupabaseClient | null | undefined;
 

@@ -34,3 +34,10 @@
 **Learned:** `@resvg/resvg-wasm` needs an explicit TTF font buffer (`dejavu-fonts-ttf`) so text renders identically on headless Linux/Vercel environments where system Arial/Segoe UI fonts aren't installed. Also made sure `POST /api/reports` recomputes the cost analysis server-side rather than trusting client-sent numbers.
 **Stuck on:** Need to complete the full React UI (`Landing`, `Analyze`, `Results`, `Lead Capture`, `Public Report`), CI workflow, and all remaining engineering + entrepreneurial docs tomorrow before the Dec 21 deadline.
 **Tomorrow:** Build all 5 frontend pages with Recharts visualizations, `localStorage` persistence, responsive accessibility, GitHub Actions CI, and required documentation.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 3
+**Shipped today:** Built the complete 5-view React + Tailwind UI (`LandingPage`, `AnalyzePage`, `ResultsPage`, `LeadCaptureCard`, `PublicReportPage` with route-level lazy code splitting), wired `.github/workflows/ci.yml` + `vercel.json` + `api/index.ts`, and completed `README.md`, `ARCHITECTURE.md`, `TESTS.md`, `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, and the `CUSTOMER_CONVERSATIONS.md` template.
+**Learned:** Splitting `ResultsPage` and `PublicReportPage` (which bundle Recharts) via `React.lazy` cut the initial landing bundle nearly in half, and adding fallback path checks in `shareMetaRoutes.ts` plus `os.tmpdir()` in `reportRepository.ts` keeps `/r/:slug` meta injection safe on read-only serverless filesystems.
+**Stuck on:** Need to conduct and record the 3 real 10–15 minute customer conversations in `CUSTOMER_CONVERSATIONS.md`, deploy live on Vercel with Supabase/Resend/OpenAI env vars, and capture 3 screenshots + demo video before tomorrow's Dec 21 deadline.
+**Tomorrow:** Complete final 3 real customer interviews, verify live production deployment + Lighthouse mobile scores, add screenshots/demo link to `README.md`, and submit before 11:59 PM IST.

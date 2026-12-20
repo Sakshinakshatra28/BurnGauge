@@ -67,6 +67,21 @@ export function injectShareMetaIntoHtml(
 
 const router = Router();
 
+async function readClientHtmlTemplate(): Promise<string | null> {
+  const candidates = [
+    path.resolve(process.cwd(), 'client/dist/index.html'),
+    path.resolve(process.cwd(), '../client/dist/index.html'),
+  ];
+  for (const candidate of candidates) {
+    try {
+      return await fs.readFile(candidate, 'utf8');
+    } catch {
+      // try next path
+    }
+  }
+  return null;
+}
+
 router.get('/r/:slug', async (req, res) => {
   const slug = String(req.params.slug ?? '');
   const report = await getPublicReportBySlug(slug);
@@ -74,16 +89,16 @@ router.get('/r/:slug', async (req, res) => {
   const host = req.headers['x-forwarded-host'] ?? req.get('host') ?? 'localhost:4000';
   const baseUrl = process.env.APP_BASE_URL ?? `${protocol}://${host}`;
 
-  const clientDistHtml = path.resolve(process.cwd(), '../client/dist/index.html');
-  try {
-    const html = await fs.readFile(clientDistHtml, 'utf8');
+  const html = await readClientHtmlTemplate();
+  if (html) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(injectShareMetaIntoHtml(html, report, baseUrl));
-  } catch {
-    const fallbackShell = `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>BurnGauge Report</title></head><body><div id="root"></div></body></html>`;
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.send(injectShareMetaIntoHtml(fallbackShell, report, baseUrl));
+    return;
   }
+
+  const fallbackShell = `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>BurnGauge Report</title></head><body><div id="root"></div></body></html>`;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(injectShareMetaIntoHtml(fallbackShell, report, baseUrl));
 });
 
 export default router;
