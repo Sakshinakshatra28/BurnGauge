@@ -6,7 +6,13 @@ BurnGauge is a free, login-free SaaS web application built for **Meterline** tha
 **Demo Video:** *(Add your 2-minute Loom/screen recording link here before submitting)*
 
 ## Screenshots
-*(Add 3+ screenshots of your deployed URL here before submitting:)*
+<img width="959" height="566" alt="image" src="https://github.com/user-attachments/assets/2e58ffc9-3285-4f62-a611-fd98914d5bf6" /> 
+<img width="959" height="566" alt="image" src="https://github.com/user-attachments/assets/e5fafa96-ed8c-4c9e-9c2e-2908cd17e58f" />
+<img width="959" height="569" alt="image" src="https://github.com/user-attachments/assets/1b97642f-d5d1-4569-ac3e-78da52867034" />
+<img width="959" height="567" alt="image" src="https://github.com/user-attachments/assets/f440522c-6a19-49d8-95c1-e8f8ed6ca061" />
+<img width="959" height="569" alt="image" src="https://github.com/user-attachments/assets/76653bb5-b449-4bcc-9d1b-a8f4fcf9f8b5" />
+
+
 1. Landing & Plain-English Intake (`/`)
 2. Workload Editor & Inferred Field Review (`/analyze`)
 3. Results Dashboard, Lever Breakdown & Lead Capture (`/results`)
